@@ -19,7 +19,7 @@ from train import train_model, evaluate
 from plotting import plot_decision_boundary, savefig
 from config import DATA_DIR
 
-EPOCHS = 200
+EPOCHS = 500
 BATCH_SIZE = 64
 REG = 1e-4
 HIDDEN_DIM = 32
