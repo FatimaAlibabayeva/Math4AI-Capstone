@@ -1,0 +1,5 @@
+Optimizer Study -- Digits (NN h=32)
+============================================================
+SGD (lr=0.05)                        best_ep=197  test CE=0.1710  test acc=0.9429
+Momentum (lr=0.05, mu=0.9)           best_ep=197  test CE=0.1662  test acc=0.9538
+Adam (lr=0.001)                      best_ep=197  test CE=0.1506  test acc=0.9511
