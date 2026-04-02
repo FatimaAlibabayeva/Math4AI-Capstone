@@ -19,7 +19,8 @@ from train import train_model, evaluate
 from plotting import plot_decision_boundary, plot_multi_training_curves, savefig
 from config import DATA_DIR, RESULTS_DIR
 
-EPOCHS = 200
+EPOCHS_DIGITS = 200
+EPOCHS_SYNTHETIC = 500
 BATCH_SIZE = 64
 REG = 1e-4
 NUM_CLASSES_DIGITS = 10
@@ -47,7 +48,7 @@ def capacity_ablation():
         opt = AdamOptimizer(nn.params, lr=0.001)
         hist, _ = train_model(
             nn, opt, X_tr, y_tr, X_val, y_val, nc,
-            epochs=EPOCHS, batch_size=BATCH_SIZE, reg=REG,
+            epochs=EPOCHS_SYNTHETIC, batch_size=BATCH_SIZE, reg=REG,
             use_best_checkpoint=False, verbose=True,
         )
         te_ce, _, te_acc = evaluate(nn, X_te, y_te, nc, REG)
@@ -88,7 +89,7 @@ def optimizer_study():
         opt = make_opt(nn.params)
         hist, best_ep = train_model(
             nn, opt, X_tr, y_tr, X_val, y_val, NUM_CLASSES_DIGITS,
-            epochs=EPOCHS, batch_size=BATCH_SIZE, reg=REG, seed=42,
+            epochs=EPOCHS_DIGITS, batch_size=BATCH_SIZE, reg=REG, seed=42,
             use_best_checkpoint=True, verbose=True,
         )
         te_ce, _, te_acc = evaluate(nn, X_te, y_te, NUM_CLASSES_DIGITS, REG)
@@ -134,7 +135,7 @@ def failure_case():
     opt_small = AdamOptimizer(nn_small.params, lr=0.001)
     hist_small, best_small = train_model(
         nn_small, opt_small, X_tr, y_tr, X_val, y_val, NUM_CLASSES_DIGITS,
-        epochs=EPOCHS, batch_size=BATCH_SIZE, reg=REG, seed=42,
+        epochs=EPOCHS_DIGITS, batch_size=BATCH_SIZE, reg=REG, seed=42,
         use_best_checkpoint=True, verbose=True,
     )
     te_ce_s, _, te_acc_s = evaluate(nn_small, X_te, y_te, NUM_CLASSES_DIGITS, REG)
@@ -144,7 +145,7 @@ def failure_case():
     opt_ref = AdamOptimizer(nn_ref.params, lr=0.001)
     hist_ref, best_ref = train_model(
         nn_ref, opt_ref, X_tr, y_tr, X_val, y_val, NUM_CLASSES_DIGITS,
-        epochs=EPOCHS, batch_size=BATCH_SIZE, reg=REG, seed=42,
+        epochs=EPOCHS_DIGITS, batch_size=BATCH_SIZE, reg=REG, seed=42,
         use_best_checkpoint=True, verbose=False,
     )
     te_ce_r, _, te_acc_r = evaluate(nn_ref, X_te, y_te, NUM_CLASSES_DIGITS, REG)
@@ -154,7 +155,7 @@ def failure_case():
     opt_sm = SGDOptimizer(lr=0.05)
     hist_sm, best_sm = train_model(
         sm_ref, opt_sm, X_tr, y_tr, X_val, y_val, NUM_CLASSES_DIGITS,
-        epochs=EPOCHS, batch_size=BATCH_SIZE, reg=REG, seed=42,
+        epochs=EPOCHS_DIGITS, batch_size=BATCH_SIZE, reg=REG, seed=42,
         use_best_checkpoint=True, verbose=False,
     )
     te_ce_sm, _, te_acc_sm = evaluate(sm_ref, X_te, y_te, NUM_CLASSES_DIGITS, REG)
@@ -165,7 +166,7 @@ def failure_case():
 
     # Figure
     fig, axes = plt.subplots(1, 2, figsize=(12, 5))
-    epochs = np.arange(1, EPOCHS + 1)
+    epochs = np.arange(1, EPOCHS_DIGITS + 1)
 
     for hist, label in [
         (hist_sm, f"Softmax (acc={te_acc_sm:.3f})"),
